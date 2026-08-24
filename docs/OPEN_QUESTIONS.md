@@ -1,5 +1,17 @@
 # Открытые вопросы к Project Manager
 
+> ## ⚠️ Исторический артефакт discovery
+>
+> **Этот документ отражает состояние на конец этапа 01 и намеренно не переписывается.**
+> Project Manager принял решения по этим вопросам на этапе 02. Актуальные ответы — здесь:
+>
+> - **[`PRODUCT_DECISIONS.md`](PRODUCT_DECISIONS.md)** — source of truth: Confirmed / Needs validation / Deferred / Out of scope for MVP
+> - **[`QUESTION_RESOLUTION_MATRIX.md`](QUESTION_RESOLUTION_MATRIX.md)** — статус каждого ID из этого документа
+>
+> При расхождении приоритет имеет `PRODUCT_DECISIONS.md`. В частности, уровень персонализации
+> изменён на card-level (`user_id + card_id + operation_type + currency`), поэтому формулировки
+> ниже, опирающиеся на расчёт только по `user_id`, устарели.
+
 **Инициатива:** Cards | Персонализированные чипсы суммы на формах Deposit / Withdraw
 **Этап:** 01 — discovery. Источник вопросов: три независимых документа в `docs/discovery/`.
 
