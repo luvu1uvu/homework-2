@@ -22,10 +22,18 @@
 
 ## Текущий этап
 
+**Этап 04 — независимый аудит спецификации. Завершён.**
+
+Спецификация [`docs/PRODUCT_SPECIFICATION.md`](docs/PRODUCT_SPECIFICATION.md) прошла независимое
+ревью тремя субагентами `general-purpose` и была исправлена по подтверждённым находкам.
+Три отчёта — в [`docs/reviews/`](docs/reviews/), разбор каждой находки с решением
+`Accepted / Partially accepted / Rejected / Deferred` — в
+[`docs/REVIEW_RESOLUTION.md`](docs/REVIEW_RESOLUTION.md).
+
 **Этап 03 — продуктовая спецификация через worktrees. Завершён.**
 
-Создана единая продуктовая спецификация [`docs/PRODUCT_SPECIFICATION.md`](docs/PRODUCT_SPECIFICATION.md)
-— 27 разделов, готова к передаче Design, BA, Analytics, Backend, Mobile и Web командам.
+Создана единая продуктовая спецификация — 27 разделов, готова к передаче Design, BA, Analytics,
+Backend, Mobile и Web командам.
 
 Три раздела спецификации подготовлены **тремя субагентами в изолированных git worktree**, каждый
 в своей ветке и со своим коммитом; все три ветки влиты в `main` отдельными merge-коммитами.
@@ -38,7 +46,8 @@
 > Жёсткие блокеры: `V-06` (доступность истории в разрезе `card_id`), `V-15` (позиция
 > Risk / Compliance), `V-16` (пороги остановки rollout). Подробно — §25 и §26 спецификации.
 
-**Повторяемый workflow и PDF пока НЕ создавались.**
+**Повторяемый workflow и PDF пока НЕ создавались.** Не выполнялись замер sequential versus parallel
+и prompt-injection experiment.
 
 ---
 
@@ -107,6 +116,11 @@ cards-personalized-amount-chips/
 ├── docs/
 │   ├── PRODUCT_SPECIFICATION.md       — ★★ единая продуктовая спецификация (27 разделов)
 │   ├── PRODUCT_DECISIONS.md           — ★ source of truth: решения PM
+│   ├── REVIEW_RESOLUTION.md           — разбор всех находок аудита этапа 04
+│   ├── reviews/                       — три независимых отчёта ревьюеров этапа 04
+│   │   ├── 01-product-consistency-review.md
+│   │   ├── 02-algorithm-verification-review.md
+│   │   └── 03-editorial-and-submission-review.md
 │   ├── QUESTION_RESOLUTION_MATRIX.md  — статус всех 53 вопросов discovery
 │   ├── DECISION_LOG.md                — журнал решений с владельцами проверки
 │   ├── DISCOVERY_SYNTHESIS.md         — синтез трёх дорожек discovery (историч.)
@@ -126,12 +140,17 @@ cards-personalized-amount-chips/
 │   │   └── agent-prompts/             — постановки задач, сохранённые до запуска
 │   ├── 02-decisions/
 │   │   └── main-prompt.md             — дословный промпт этапа 02
-│   └── 03-spec-worktrees/
-│       ├── main-prompt.md             — дословный промпт этапа 03
-│       ├── worktrees.md               — доказательства worktree, ветвления и merge
+│   ├── 03-spec-worktrees/
+│   │   ├── main-prompt.md             — дословный промпт этапа 03
+│   │   ├── worktrees.md               — доказательства worktree, ветвления и merge
+│   │   └── task-prompts/              — постановки задач, сохранённые до запуска
+│   └── 04-review/
+│       ├── main-prompt.md             — дословный промпт этапа 04
+│       ├── recovery-prompt.md         — дословный промпт восстановления этапа 04
+│       ├── agents.md                  — доказательства работы ревьюеров, ошибки и recovery
 │       └── task-prompts/              — постановки задач, сохранённые до запуска
-├── workflow/                          — пусто: повторяемый workflow этапа 03
-└── final/                             — пусто: финальная спецификация и PDF
+├── workflow/                          — пусто: повторяемый workflow (этап 05)
+└── final/                             — пусто: финальная спецификация и PDF (этап 06)
 ```
 
 ---
@@ -146,6 +165,7 @@ cards-personalized-amount-chips/
 | **01** — discovery | Три параллельных: Product/UX, Data/эксперимент, риски/delivery | Только инструкцией в task prompt |
 | **02** — решения PM | **Не использовались** — фиксация принятых решений не исследовательская задача; делегирование дало бы интерпретацию вместо протокола |
 | **03** — спецификация | Три параллельных: Product scope и UX, Data/алгоритм/аналитика, эксперимент/риски/delivery | **`isolation: worktree`** — отдельный worktree и отдельная ветка на агента |
+| **04** — аудит | Три параллельных: продуктовая целостность, алгоритм и проверяемость, редактура и готовность | Только инструкцией в task prompt: worktree не использовались, каждый писал в свой review-файл |
 
 ### Этап 03: ветки и merge
 
@@ -157,6 +177,8 @@ cards-personalized-amount-chips/
 
 Все три ветки стартовали от одного подготовительного коммита `dfa6db3` и влиты в `main` тремя
 отдельными `git merge --no-ff` (`8731331`, `5645017`, `a28f0a7`) без конфликтов. Ветки сохранены.
+
+### Этап 01: три параллельных субагента discovery
 
 | # | Роль | Тип | Задачи (кратко) | Выходной файл | Результат |
 |---|---|---|---|---|---|
@@ -176,6 +198,8 @@ cards-personalized-amount-chips/
 | Что нужно | Куда смотреть |
 |---|---|
 | **Спецификация для передачи командам — начните отсюда** | [`docs/PRODUCT_SPECIFICATION.md`](docs/PRODUCT_SPECIFICATION.md) |
+| Что нашёл независимый аудит и что с этим сделано | [`docs/REVIEW_RESOLUTION.md`](docs/REVIEW_RESOLUTION.md), [`docs/reviews/`](docs/reviews/) |
+| Доказательства работы ревьюеров этапа 04, ошибки и recovery | [`sessions/04-review/agents.md`](sessions/04-review/agents.md) |
 | Что именно блокирует запуск | §25 и §26 спецификации |
 | Детальные разделы: UX / алгоритм / эксперимент | [`docs/spec-drafts/`](docs/spec-drafts/) |
 | Доказательства worktree, ветвления и merge | [`sessions/03-spec-worktrees/worktrees.md`](sessions/03-spec-worktrees/worktrees.md) |
@@ -194,18 +218,26 @@ cards-personalized-amount-chips/
 
 - Этапы 01, 02 и 03 завершены; результаты зафиксированы в локальном git-репозитории.
   Remote не создавался, репозиторий не публиковался.
-- Все **53** вопроса discovery закрыты статусом: 26 `Confirmed`, 14 `Partially confirmed`,
+- Все **53 вопроса** discovery закрыты статусом: 26 `Confirmed`, 14 `Partially confirmed`,
   4 `Needs validation`, 8 `Deferred`, 1 `Out of scope`.
-- В `docs/DECISION_LOG.md`: **46** записей `Confirmed`.
-- Спецификация готова: 27 разделов, **127 acceptance criteria** (39 UX + 43 данные и алгоритм +
-  45 эксперимент и эксплуатация), **14 тестовых векторов** алгоритма, **16 рисков**,
-  **9 offline-проверок**, **три launch gate** (37 пунктов).
-- **Запуск заблокирован:** ни одна из 17 проверок `V-01`…`V-17` не закрыта.
+- В `docs/DECISION_LOG.md`: **46 записей журнала** со статусом `Confirmed` из 76.
+- Спецификация: 27 разделов, **127 acceptance criteria** (39 UX + 43 данные и алгоритм +
+  45 эксперимент и эксплуатация), **14 идентификаторов тестовых векторов** (18 исполняемых случаев),
+  **16 рисков**, **9 offline-проверок**, **три launch gate** (38 пунктов; в черновике этапа 03
+  их было 37 — на этапе 04 добавлен `G3-18` по дефолтным значениям).
+- **Запуск заблокирован:** ни один из **17 пунктов `V-01`…`V-17`** не закрыт.
+
+> **Две единицы счёта не путать.** «46 `Confirmed`», «6 `Needs validation`», «12 `Deferred`» —
+> это **записи журнала** `DECISION_LOG.md` (всего 76). «17 `V-xx`», «11 `DF-xx`», «10 `OS-xx`» —
+> это **пункты** `PRODUCT_DECISIONS.md`. Одна запись журнала может порождать несколько пунктов
+> и наоборот, поэтому числа не совпадают и не должны совпадать.
 
 ## Какие проверки ещё нужны
 
-17 пунктов `Needs validation` — ответы **не выдумываются**, полный список с владельцами
-в [`docs/PRODUCT_DECISIONS.md`](docs/PRODUCT_DECISIONS.md), раздел 2. Наиболее критичные:
+**17 пунктов `V-01`…`V-17`** — ответы **не выдумываются**, полный список с владельцами
+в [`docs/PRODUCT_DECISIONS.md`](docs/PRODUCT_DECISIONS.md), раздел 2, и в §25 спецификации.
+Открытые пункты, блокирующие gates, но не входящие в реестр `V-xx` (`NB-01`, `NB-02`, `NB-08`
+и дефолтные значения), перечислены в §25.2. Наиболее критичные `V-xx`:
 
 | Владелец | Что подтвердить |
 |---|---|
@@ -217,6 +249,37 @@ cards-personalized-amount-chips/
 
 > **Риск подталкивания не считается окончательно принятым** до ответа Risk/Compliance (`V-15`).
 
+## Как проверить результат
+
+Проект не содержит исполняемого кода — проверяется он чтением и несколькими командами.
+
+Все 17 пунктов `V-01`…`V-17` на месте (ожидается 17 строк):
+
+```bash
+grep -oh "V-[0-9]\{2\}" docs/PRODUCT_SPECIFICATION.md | sort -u
+```
+
+Количество acceptance criteria по семействам (ожидается 39 / 18 / 13 / 12 / 14 / 13 / 18 = 127):
+
+```bash
+for p in AC-UX AC-ALG AC-DATA AC-AN AC-EXP AC-RISK AC-OPS; do echo -n "$p: "; grep -oh "\`$p-[0-9]\{2\}\`" docs/spec-drafts/*.md | sort -u | wc -l; done
+```
+
+В репозитории нет секретов, персональных данных и внешних URL (ожидается одна строка — нейтральный
+`local.invalid` в отчёте):
+
+```bash
+grep -rInE "https?://|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" --include="*.md" .
+```
+
+Git использует нейтральную локальную идентичность и remote отсутствует:
+
+```bash
+git log --format="%an <%ae>" | sort -u && git remote -v
+```
+
+---
+
 ## Дальнейшие этапы
 
 | Этап | Содержание | Состояние |
@@ -224,11 +287,13 @@ cards-personalized-amount-chips/
 | **01** | Bootstrap и product discovery | **Завершён** |
 | **02** | Продуктовые решения PM; resolution matrix; обновление decision log | **Завершён** |
 | **03** | Спецификация через три изолированных worktree; merge; сборка `PRODUCT_SPECIFICATION.md` | **Завершён** |
-| **04** | Повторяемый workflow в `workflow/` | Не начат |
-| **05** | Сборка PDF в `final/` и передача командам | Не начат |
+| **04** | **Независимый аудит спецификации** тремя субагентами; `docs/reviews/`, `docs/REVIEW_RESOLUTION.md`; исправление спецификации | **Завершён** |
+| **05** | Повторяемый workflow в `workflow/` | Не начат |
+| **06** | Сборка PDF в `final/` и передача командам | Не начат |
 
 > **Отметка о незавершённых артефактах.** Повторяемый workflow и PDF **ещё не созданы**.
-> Директории `workflow/` и `final/` пусты намеренно.
+> Директории `workflow/` и `final/` пусты намеренно. Не выполнены также замер
+> sequential versus parallel и prompt-injection experiment.
 >
 > **Спецификация создана и пригодна для передачи командам**, но **не является разрешением на
 > запуск**: разделы, зависящие от `V-01`…`V-17`, содержат явные ссылки на незакрытые проверки
