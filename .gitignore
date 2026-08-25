@@ -1,2 +1,19 @@
 .DS_Store
-.claude/
+
+# Служебное состояние Claude Code: машинно-зависимое, в репозиторий не попадает.
+.claude/*
+
+# Исключение: project-local skills — часть повторяемого workflow и версионируются.
+!.claude/skills/
+!.claude/skills/**
+
+# Явно остаются вне репозитория даже внутри .claude/:
+.claude/settings.local.json
+.claude/worktrees/
+.claude/history/
+.claude/todos/
+.claude/shell-snapshots/
+.claude/statsig/
+.claude/projects/
+.claude/*.log
+.claude/*.jsonl
