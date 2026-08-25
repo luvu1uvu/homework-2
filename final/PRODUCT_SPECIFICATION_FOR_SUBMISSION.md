@@ -1539,17 +1539,17 @@ launch gates**, но в этот реестр не входят и потому 
 
 ## 22. Как подготовлена и проверена спецификация
 
-Документ собран за шесть этапов; каждый этап оставил в репозитории проверяемый след — дословный
-промпт, выходные файлы и коммит.
+Документ собран за шесть этапов; каждый оставил проверяемый след — дословный промпт,
+выходные файлы и коммит.
 
 | Этап | Что сделано | Артефакты |
 |---|---|---|
-| 01 | Bootstrap и product discovery **тремя параллельными субагентами**: продуктовый scope и UX; данные, алгоритм и эксперимент; риски, edge cases и поставка | [`docs/discovery/`](../docs/discovery/), [`docs/DISCOVERY_SYNTHESIS.md`](../docs/DISCOVERY_SYNTHESIS.md), [`docs/OPEN_QUESTIONS.md`](../docs/OPEN_QUESTIONS.md) |
-| 02 | **Решения PM** зафиксированы как source of truth в четырёх статусах: `Confirmed` / `Needs validation` / `Deferred` / `Out of scope`. Субагенты не использовались: принятие решений не делегируется | [`docs/PRODUCT_DECISIONS.md`](../docs/PRODUCT_DECISIONS.md), [`docs/QUESTION_RESOLUTION_MATRIX.md`](../docs/QUESTION_RESOLUTION_MATRIX.md), [`docs/DECISION_LOG.md`](../docs/DECISION_LOG.md) |
-| 03 | Три раздела спецификации подготовлены **тремя субагентами в изолированных git worktree**, каждый в своей ветке и со своим коммитом; все три ветки влиты в `main` отдельными merge-коммитами | [`docs/spec-drafts/`](../docs/spec-drafts/), [`docs/PRODUCT_SPECIFICATION.md`](../docs/PRODUCT_SPECIFICATION.md) |
-| 04 | **Независимый аудит тремя субагентами-ревьюерами**: продуктовая целостность; алгоритм и проверяемость; редактура и готовность к сдаче. Каждая находка разобрана со статусом `Accepted` / `Partially accepted` / `Rejected` / `Deferred` | [`docs/reviews/`](../docs/reviews/), [`docs/REVIEW_RESOLUTION.md`](../docs/REVIEW_RESOLUTION.md) |
+| 01 | Bootstrap и product discovery **тремя параллельными субагентами**: scope и UX; данные и алгоритм; риски и поставка | [`docs/discovery/`](../docs/discovery/), [`docs/DISCOVERY_SYNTHESIS.md`](../docs/DISCOVERY_SYNTHESIS.md), [`docs/OPEN_QUESTIONS.md`](../docs/OPEN_QUESTIONS.md) |
+| 02 | **Решения PM** зафиксированы как source of truth в четырёх статусах. Субагенты не использовались: принятие решений не делегируется | [`docs/PRODUCT_DECISIONS.md`](../docs/PRODUCT_DECISIONS.md), [`docs/QUESTION_RESOLUTION_MATRIX.md`](../docs/QUESTION_RESOLUTION_MATRIX.md), [`docs/DECISION_LOG.md`](../docs/DECISION_LOG.md) |
+| 03 | Три раздела подготовлены **тремя субагентами в изолированных git worktree**, каждый в своей ветке; все ветки влиты в `main` отдельными merge-коммитами | [`docs/spec-drafts/`](../docs/spec-drafts/), [`docs/PRODUCT_SPECIFICATION.md`](../docs/PRODUCT_SPECIFICATION.md) |
+| 04 | **Независимый аудит тремя субагентами-ревьюерами**: целостность; алгоритм и проверяемость; редактура. Каждая находка разобрана со статусом `Accepted` / `Partially accepted` / `Rejected` / `Deferred` | [`docs/reviews/`](../docs/reviews/), [`docs/REVIEW_RESOLUTION.md`](../docs/REVIEW_RESOLUTION.md) |
 | 05 | Процесс извлечён в **повторяемый workflow**: 10 этапов, 5 шаблонов, локальный skill; выполнен invocation test | [`workflow/`](../workflow/) |
-| 06 | **Эта submission-версия и PDF.** Сокращение полной спецификации без введения новых продуктовых решений; визуальная проверка каждой страницы PDF | [`final/`](.), [`final/PDF_QA_REPORT.md`](PDF_QA_REPORT.md) |
+| 06 | **Эта submission-версия и PDF.** Сокращение без новых продуктовых решений; постраничная визуальная проверка | [`final/`](.), [`final/PDF_QA_REPORT.md`](PDF_QA_REPORT.md) |
 
 **Две содержательные правки, внесённые по результатам аудита этапа 04**, и обе сохранены здесь:
 
@@ -1577,10 +1577,10 @@ launch gates**, но в этот реестр не входят и потому 
 - Постраничная визуальная проверка PDF. Отчёт, включая перечень фактически открытых страниц
   и contact sheets, — [`final/PDF_QA_REPORT.md`](PDF_QA_REPORT.md).
 
-**Числа, которые не подтверждены пересчётом, в этот документ не перенесены.** В частности,
-историческое утверждение отчёта этапа 01 о «21 требовании-кандидате» механически подтвердить
-не удалось (`discovery/01` использует другое семейство ID), поэтому оно здесь не воспроизводится.
-Исторические документы при этом **не переписывались**.
+**Числа, не подтверждённые пересчётом, в документ не перенесены.** Утверждение отчёта этапа 01
+о «21 требовании-кандидате» подтвердить механически не удалось (`discovery/01` использует другое
+семейство ID), поэтому здесь оно не воспроизводится. Исторические документы при этом
+**не переписывались**.
 
 ---
 

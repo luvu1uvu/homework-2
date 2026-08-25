@@ -42,8 +42,13 @@ body {
   font-size: 9.6pt;
   line-height: 1.52;
   font-kerning: normal;
-  text-rendering: optimizeLegibility;
   hyphens: none;
+  /* Лигатуры отключены намеренно. Со включёнными «Offline» извлекается
+     из PDF как «Oﬄine» (U+FB04), из-за чего ломается текстовый поиск
+     по идентификаторам и терминам. Для технической спецификации
+     достоверность извлечённого текста важнее лигатур. */
+  font-variant-ligatures: none;
+  -webkit-font-variant-ligatures: none;
 }
 
 p { margin: 0 0 7pt; }
@@ -75,7 +80,7 @@ h2 {
   line-height: 1.25;
   letter-spacing: -0.15pt;
   padding-bottom: 5pt;
-  margin: 0 0 12pt;
+  margin: 0 0 10pt;
   border-bottom: 1pt solid var(--accent);
 }
 
@@ -88,7 +93,7 @@ h2 .num {
 h3 {
   font-size: 11.2pt;
   line-height: 1.3;
-  margin: 17pt 0 6pt;
+  margin: 14pt 0 6pt;
   color: var(--accent);
 }
 
@@ -125,16 +130,18 @@ th {
   color: var(--ink-2);
   font-weight: 650;
   text-align: left;
-  padding: 5pt 6.5pt;
+  padding: 4pt 6pt;
   border-bottom: 0.9pt solid var(--line);
   border-top: 0.5pt solid var(--line);
 }
 
 td {
-  padding: 5pt 6.5pt;
+  padding: 4pt 6pt;
   border-bottom: 0.45pt solid var(--line-soft);
   vertical-align: top;
-  overflow-wrap: anywhere;   /* длинные идентификаторы переносятся, а не режутся */
+  /* break-word, а не anywhere: anywhere занижает min-content ширину колонки,
+     из-за чего узкие колонки рвали слова по слогам («средн|яя»). */
+  overflow-wrap: break-word;
 }
 
 tbody tr:nth-child(even) td { background: var(--bg-zebra); }
@@ -143,6 +150,12 @@ tbody tr:last-child td { border-bottom: 0.7pt solid var(--line); }
 /* Таблицы, у которых первая колонка — идентификатор. */
 table.ids td:first-child { white-space: nowrap; }
 table.ids th:first-child { width: 1%; }
+
+/* Небольшие таблицы, которые не должны разрываться между страницами. */
+table.keep { break-inside: avoid; page-break-inside: avoid; }
+
+/* Узкие колонки с короткими значениями: перенос по слогам недопустим. */
+table td.nw, table th.nw { white-space: nowrap; }
 
 /* Таблица «поле — значение» на титуле и в шапках. */
 table.kv td:first-child { width: 27%; color: var(--ink-2); white-space: nowrap; }
@@ -191,8 +204,8 @@ pre code {
 /* --- Выноски ------------------------------------------------------------- */
 
 .note, .warn, .block {
-  padding: 7.5pt 10pt;
-  margin: 10pt 0 13pt;
+  padding: 7pt 10pt;
+  margin: 9pt 0 11pt;
   border-radius: 2pt;
   break-inside: avoid;
   page-break-inside: avoid;
@@ -331,7 +344,18 @@ blockquote :last-child { margin-bottom: 0; }
 
 .toc h2 { margin-bottom: 10pt; }
 
-.toc-list { margin: 0; padding: 0; list-style: none; }
+/* Оглавление в две колонки: 39 строк в одну колонку не помещались
+   и вытесняли хвост на почти пустую вторую страницу. */
+.toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  column-count: 2;
+  column-gap: 18pt;
+  column-fill: balance;
+}
+
+.toc-list li { break-inside: avoid; page-break-inside: avoid; }
 
 .toc-list a {
   display: flex;
@@ -339,8 +363,8 @@ blockquote :last-child { margin-bottom: 0; }
   text-decoration: none;
   border-bottom: 0.35pt dotted var(--line);
   color: var(--ink);
-  font-size: 9.3pt;
-  padding: 3.4pt 0 3pt;
+  font-size: 8.7pt;
+  padding: 2.1pt 0 1.9pt;
   break-inside: avoid;
 }
 
@@ -362,7 +386,7 @@ blockquote :last-child { margin-bottom: 0; }
   font-variant-numeric: tabular-nums;
 }
 
-.toc-list .sub a { font-size: 8.7pt; color: var(--ink-2); padding: 2.4pt 0; }
+.toc-list .sub a { font-size: 8.2pt; color: var(--ink-2); padding: 1.6pt 0; }
 .toc-list .sub .t { padding-left: 20pt; }
 
 /* --- Разделы --------------------------------------------------------------- */

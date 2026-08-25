@@ -17,3 +17,7 @@
 .claude/projects/
 .claude/*.log
 .claude/*.jsonl
+
+# Временный каталог сборки и визуальной проверки PDF (этап 06):
+# промежуточный HTML, постраничные PNG и contact sheets в репозиторий не попадают.
+final/.build/
