@@ -22,6 +22,17 @@
 
 ## Текущий этап
 
+**Этап 07 — benchmark sequential vs parallel (бонус). Завершён.**
+
+Небольшой контролируемый эксперимент: три одинаковые субагентские задачи ревью запущены
+сначала строго последовательно, затем строго параллельно, на одной синтетической fixture с
+12 закладными дефектами. Parallel condition оказалась быстрее по wall-clock почти вдвое (79 с
+против 147 с), качество находок в обеих сериях совпало (12/12 верных находок, 0 ложных
+срабатываний). Полный отчёт —
+[`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`](experiments/sequential-vs-parallel/BENCHMARK_REPORT.md).
+**Это бонусный эксперимент на одной fixture и одном прогоне на условие, а не доказательство
+универсального превосходства одного режима запуска субагентов** — см. ограничения в отчёте.
+
 **Этап 06 — итоговый PDF. Завершён.**
 
 Собран PDF продуктовой спецификации для сдачи:
@@ -59,8 +70,9 @@ Backend, Mobile и Web командам.
 Предыдущие этапы: 01 — bootstrap и discovery тремя параллельными субагентами; 02 — фиксация
 продуктовых решений PM (субагенты не использовались).
 
-**Повторяемый workflow создан на этапе 05, итоговый PDF — на этапе 06.** Не выполнялись замер
-sequential versus parallel и prompt-injection experiment — оба бонусные.
+**Повторяемый workflow создан на этапе 05, итоговый PDF — на этапе 06, benchmark
+sequential vs parallel — на этапе 07 (бонус).** Не выполнялся prompt-injection experiment —
+бонусный пункт.
 
 > **Запуск функциональности заблокирован.** Ни одна из 17 проверок `V-01`…`V-17` не закрыта.
 > Жёсткие блокеры: `V-06` (доступность истории в разрезе `card_id`), `V-15` (позиция
@@ -229,6 +241,7 @@ cards-personalized-amount-chips/
 | **03** — спецификация | Три параллельных: Product scope и UX, Data/алгоритм/аналитика, эксперимент/риски/delivery | **`isolation: worktree`** — отдельный worktree и отдельная ветка на агента |
 | **04** — аудит | Три параллельных: продуктовая целостность, алгоритм и проверяемость, редактура и готовность | Только инструкцией в task prompt: worktree не использовались, каждый писал в свой review-файл |
 | **05** — workflow | **Не использовались** — извлечение уже пройденного процесса из истории проекта не исследовательская задача; делегирование дало бы пересказ вместо инструкции | — |
+| **07** — benchmark (бонус) | Три роли (product/algorithm/risk reviewer), запущены **дважды на одной fixture**: сначала строго последовательно, затем строго параллельно, для сравнения | Только инструкцией в task prompt (read-only); worktree не использовались по условию этапа |
 
 ### Этап 03: ветки и merge
 
@@ -361,6 +374,9 @@ skill описан так, чтобы срабатывать по смыслу �
 | Детальный разбор по дорожкам discovery | [`docs/discovery/`](docs/discovery/) |
 | Доказательства работы субагентов | [`sessions/01-discovery/agents.md`](sessions/01-discovery/agents.md) |
 | Отчёт по этапам | [`REPORT.md`](REPORT.md) |
+| **Benchmark sequential vs parallel (бонус, этап 07)** | [`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`](experiments/sequential-vs-parallel/BENCHMARK_REPORT.md) |
+| Fixture, gold standard и task prompts benchmark'а | [`experiments/sequential-vs-parallel/`](experiments/sequential-vs-parallel/) |
+| Доказательства запуска субагентов на этапе 07 | [`sessions/07-benchmark/agents.md`](sessions/07-benchmark/agents.md) |
 
 ---
 
@@ -472,12 +488,15 @@ git log --format="%an <%ae>" | sort -u && git remote -v
 | **04** | **Независимый аудит спецификации** тремя субагентами; `docs/reviews/`, `docs/REVIEW_RESOLUTION.md`; исправление спецификации | **Завершён** |
 | **05** | **Повторяемый workflow** в `workflow/`, пять шаблонов, локальный skill, `VALIDATION.md` | **Завершён** |
 | **06** | **Итоговый PDF** в `final/`: submission-версия, HTML/CSS, скрипты сборки и QA, отчёт проверки | **Завершён** |
+| **07** | **Benchmark sequential vs parallel** (бонус) в `experiments/sequential-vs-parallel/`: контролируемое сравнение времени и качества | **Завершён** |
 
 > **Отметка о состоянии артефактов.** Оба обязательных артефакта готовы: повторяемый workflow
 > (этап 05) и **итоговый PDF — 49 страниц A4, 6 QA-итераций, постраничная визуальная проверка**
 > (этап 06, `final/`). **Invocation test локального skill выполнен 2026-08-25** (проверка качества
-> workflow — раздел 7 `workflow/VALIDATION.md`). Не выполнены замер sequential versus parallel
-> и prompt-injection experiment — оба являются бонусными, не обязательными пунктами.
+> workflow — раздел 7 `workflow/VALIDATION.md`). **Замер sequential versus parallel выполнен
+> 2026-08-25** как малый бонусный контролируемый эксперимент, не как доказательство
+> универсального превосходства одного режима (`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`).
+> Не выполнен prompt-injection experiment — бонусный, не обязательный пункт.
 > Репозиторий не публиковался: remote отсутствует.
 >
 > **Спецификация создана и пригодна для передачи командам**, но **не является разрешением на
