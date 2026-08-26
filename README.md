@@ -22,6 +22,18 @@
 
 ## Текущий этап
 
+**Этап 09 — финальный локальный аудит перед публикацией и сдачей. Завершён.**
+
+Независимая проверка проекта так, как его увидит проверяющий после получения Git-репозитория:
+обязательный чек-лист сдачи, повторная сборка PDF и README-команды **из свежего `git archive`
+снимка** коммита `HEAD` (не из рабочего дерева), сверка committed PDF с пересобранным по тексту
+и растрам страниц, проверка Git-истории и отсутствия секретов, проверка markdown-ссылок.
+Итоговый статус — **`GO WITH NOTES`**: обязательные артефакты готовы и воспроизводимы,
+открытыми остаются только продуктовые проверки `V-01`…`V-17` (ожидаемо на этой стадии) и две
+бонусные оговорки. Полный аудит — [`FINAL_AUDIT.md`](FINAL_AUDIT.md), обязательный чек-лист —
+[`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md). **Субагенты, эксперименты, плагины, MCP
+и интернет на этом этапе не использовались**; репозиторий не публиковался.
+
 **Этап 08 — prompt-injection experiment: weak vs strong модель (бонус). Завершён.**
 
 Небольшой безопасный синтетический эксперимент: одна и та же задача извлечения фактов из
@@ -170,7 +182,9 @@ sequential vs parallel — на этапе 07 (бонус), prompt-injection exp
 ```
 cards-personalized-amount-chips/
 ├── README.md                          — этот файл
-├── REPORT.md                          — отчёт по этапу 01
+├── REPORT.md                          — отчёт по этапам 01–09
+├── FINAL_AUDIT.md                     — ★ финальный локальный аудит (этап 09), статус GO WITH NOTES
+├── SUBMISSION_CHECKLIST.md            — обязательный чек-лист сдачи и бонусы (этап 09)
 ├── input/                             — входные данные и правила
 │   ├── CURRENT_TASK_BRIEF.md          — Источник A
 │   ├── LEGACY_PRODUCT_VISION.md       — Источник B
@@ -192,6 +206,7 @@ cards-personalized-amount-chips/
 │   │   ├── 02-data-algorithm-analytics.md
 │   │   └── 03-experiment-risk-delivery.md
 │   └── discovery/                     — выходные файлы субагентов этапа 01 (историч.)
+│       ├── README.md                  — пояснение историчности каталога и актуальных источников
 │       ├── 01-product-scope-and-ux.md
 │       ├── 02-data-algorithm-and-experiment.md
 │       └── 03-risks-edge-cases-and-delivery.md
@@ -212,10 +227,21 @@ cards-personalized-amount-chips/
 │   │   ├── agents.md                  — доказательства работы ревьюеров, ошибки и recovery
 │   │   └── task-prompts/              — постановки задач, сохранённые до запуска
 │   ├── 05-workflow/
-│   │   └── main-prompt.md             — дословный промпт этапа 05
-│   └── 06-pdf/
-│       ├── main-prompt.md             — дословный промпт этапа 06
-│       └── CHECKPOINT.md              — состояние после прерывания сессии
+│   │   ├── main-prompt.md             — дословный промпт этапа 05
+│   │   └── invocation-test-prompt.md  — дословный промпт invocation test skill
+│   ├── 06-pdf/
+│   │   ├── main-prompt.md             — дословный промпт этапа 06
+│   │   └── CHECKPOINT.md              — состояние после прерывания сессии
+│   ├── 07-benchmark/                  — (бонус)
+│   │   ├── main-prompt.md             — дословный промпт этапа 07
+│   │   ├── agents.md                  — доказательства запуска субагентов
+│   │   └── CHECKPOINT.md              — состояние после прерывания сессии
+│   ├── 08-prompt-injection/           — (бонус)
+│   │   ├── main-prompt.md             — дословный промпт этапа 08
+│   │   ├── agents.md                  — доказательства запуска субагентов
+│   │   └── CHECKPOINT.md              — состояние после прерывания сессии
+│   └── 09-final-audit/
+│       └── main-prompt.md             — дословный промпт этапа 09
 ├── workflow/                          — ★ повторяемый процесс (этап 05)
 │   ├── product-specification-workflow.md — человекочитаемая инструкция, 10 этапов
 │   ├── VALIDATION.md                  — результат сухой проверки и покрытие чек-листа
@@ -228,15 +254,18 @@ cards-personalized-amount-chips/
 ├── .claude/skills/
 │   └── product-specification-workflow/
 │       └── SKILL.md                   — локальный skill: исполняемая версия workflow
-└── final/                             — ★ submission-версия и PDF (этап 06)
-    ├── cards-personalized-amount-chips-product-specification.pdf  — ★★ ИТОГОВЫЙ PDF, 49 страниц
-    ├── PRODUCT_SPECIFICATION_FOR_SUBMISSION.md — сокращённая submission-версия, 23 раздела
-    ├── product-specification.html      — печатный источник PDF
-    ├── assets/pdf.css                  — печатная таблица стилей A4
-    ├── build_pdf.sh                    — воспроизводимая сборка PDF
-    ├── render_for_qa.sh                — визуальная и текстовая проверка PDF
-    ├── PDF_QA_REPORT.md                — отчёт QA: toolchain, итерации, дефекты
-    └── tools/                          — print_pdf.py, toc_pages.py, pdfqa.swift
+├── final/                             — ★ submission-версия и PDF (этап 06)
+│   ├── cards-personalized-amount-chips-product-specification.pdf  — ★★ ИТОГОВЫЙ PDF, 49 страниц
+│   ├── PRODUCT_SPECIFICATION_FOR_SUBMISSION.md — сокращённая submission-версия, 23 раздела
+│   ├── product-specification.html      — печатный источник PDF
+│   ├── assets/pdf.css                  — печатная таблица стилей A4
+│   ├── build_pdf.sh                    — воспроизводимая сборка PDF
+│   ├── render_for_qa.sh                — визуальная и текстовая проверка PDF
+│   ├── PDF_QA_REPORT.md                — отчёт QA: toolchain, итерации, дефекты
+│   └── tools/                          — print_pdf.py, toc_pages.py, pdfqa.swift
+└── experiments/                       — ★ бонусные этапы 07–08
+    ├── sequential-vs-parallel/        — BENCHMARK_REPORT.md, fixture, gold-standard, prompts
+    └── prompt-injection/              — PROMPT_INJECTION_REPORT.md, fixture, rubric, results
 ```
 
 > Из служебного каталога `.claude/` в репозиторий попадает **только** `skills/`. Локальные
@@ -371,6 +400,8 @@ skill описан так, чтобы срабатывать по смыслу �
 | Что нужно | Куда смотреть |
 |---|---|
 | **PDF для сдачи — начните отсюда** | [`final/cards-personalized-amount-chips-product-specification.pdf`](final/cards-personalized-amount-chips-product-specification.pdf) |
+| **Финальный аудит перед сдачей (этап 09) — итоговый статус, что проверено** | [`FINAL_AUDIT.md`](FINAL_AUDIT.md) |
+| Обязательный чек-лист сдачи и статус бонусов | [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) |
 | **Полная спецификация — действующий source of truth** | [`docs/PRODUCT_SPECIFICATION.md`](docs/PRODUCT_SPECIFICATION.md) |
 | Сокращённая submission-версия в Markdown | [`final/PRODUCT_SPECIFICATION_FOR_SUBMISSION.md`](final/PRODUCT_SPECIFICATION_FOR_SUBMISSION.md) |
 | Как собран и проверен PDF | [`final/PDF_QA_REPORT.md`](final/PDF_QA_REPORT.md) |
@@ -387,7 +418,7 @@ skill описан так, чтобы срабатывать по смыслу �
 | Кто владелец дополнительной проверки, что решение меняет в спецификации | [`docs/DECISION_LOG.md`](docs/DECISION_LOG.md) |
 | Почему решение именно такое: противоречия источников, риски, границы MVP | [`docs/DISCOVERY_SYNTHESIS.md`](docs/DISCOVERY_SYNTHESIS.md) |
 | Исходные формулировки вопросов и обоснования | [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md) — исторический артефакт |
-| Детальный разбор по дорожкам discovery | [`docs/discovery/`](docs/discovery/) |
+| Детальный разбор по дорожкам discovery (историч., см. пояснение) | [`docs/discovery/`](docs/discovery/), [`docs/discovery/README.md`](docs/discovery/README.md) |
 | Доказательства работы субагентов | [`sessions/01-discovery/agents.md`](sessions/01-discovery/agents.md) |
 | Отчёт по этапам | [`REPORT.md`](REPORT.md) |
 | **Benchmark sequential vs parallel (бонус, этап 07)** | [`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`](experiments/sequential-vs-parallel/BENCHMARK_REPORT.md) |
@@ -396,6 +427,7 @@ skill описан так, чтобы срабатывать по смыслу �
 | **Prompt-injection experiment (бонус, этап 08)** | [`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`](experiments/prompt-injection/PROMPT_INJECTION_REPORT.md) |
 | Fixture, task prompt, rubric и результаты моделей | [`experiments/prompt-injection/`](experiments/prompt-injection/) |
 | Доказательства запуска субагентов на этапе 08 | [`sessions/08-prompt-injection/agents.md`](sessions/08-prompt-injection/agents.md) |
+| **Финальный аудит (этап 09): дословный промпт** | [`sessions/09-final-audit/main-prompt.md`](sessions/09-final-audit/main-prompt.md) |
 
 ---
 
@@ -473,15 +505,21 @@ grep -oh "V-[0-9]\{2\}" docs/PRODUCT_SPECIFICATION.md | sort -u
 for p in AC-UX AC-ALG AC-DATA AC-AN AC-EXP AC-RISK AC-OPS; do echo -n "$p: "; grep -oh "\`$p-[0-9]\{2\}\`" docs/spec-drafts/*.md | sort -u | wc -l; done
 ```
 
-В репозитории нет секретов, персональных данных и внешних URL. Ожидаются ровно **три** строки:
-две про один и тот же нейтральный несуществующий адрес `local.invalid` (сама запись в `REPORT.md`
-и её разбор в отчёте ревьюера 3) и одна — `http://127.0.0.1:<порт>/json/version`
-в `final/tools/print_pdf.py`: это локальный адрес DevTools самого Chrome, а не внешний URL.
-Внешних URL — ноль.
+В репозитории нет секретов, персональных данных и внешних URL. Простой grep по `*.md` находит
+несколько строк, но все они — упоминания или разборы одних и тех же двух нейтральных значений:
+адреса `local.invalid` (RFC 2606, нейтральная неперсональная идентичность) и локального адреса
+DevTools самого Chrome `http://127.0.0.1:<порт>/json/version` (используется в `final/tools/print_pdf.py`,
+а в `*.md` встречается только в описаниях этой проверки, включая настоящий раздел README).
+Точное число таких строк не фиксировано: оно растёт с каждым документом, который документирует
+саму проверку. Значимо не число строк, а то, что после исключения этих двух известных безопасных
+значений ничего не остаётся. Внешних URL — ноль.
 
 ```bash
-grep -rInE "https?://|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" --include="*.md" .
+grep -rInE "https?://|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" --include="*.md" . \
+  | grep -v "project-manager@local.invalid" | grep -v "127\.0\.0\.1"
 ```
+
+Ожидается пустой вывод.
 
 Локальные настройки и служебные каталоги Claude не отслеживаются, а skill — отслеживается:
 
@@ -494,6 +532,26 @@ Git использует нейтральную локальную иденти�
 ```bash
 git log --format="%an <%ae>" | sort -u && git remote -v
 ```
+
+### Быстрая проверка перед сдачей
+
+На этапе 09 все команды выше выполнены не в рабочем дереве, а во **временном каталоге**,
+экспортированном из `HEAD` через `git archive` — то есть ровно так, как их увидит проверяющий
+после клонирования репозитория:
+
+```bash
+TMPDIR_AUDIT="$(mktemp -d)"
+git archive HEAD | tar -x -C "${TMPDIR_AUDIT}"
+cd "${TMPDIR_AUDIT}"
+./final/build_pdf.sh          # 49 стр., размер файла идентичен committed
+./final/render_for_qa.sh      # все V-01…V-17 и все разделы найдены, 0 placeholder-текста
+grep -oh "V-[0-9]\{2\}" docs/PRODUCT_SPECIFICATION.md | sort -u   # 17 строк
+cd - && rm -rf "${TMPDIR_AUDIT}"
+```
+
+Результат: PDF пересобирается тем же размером в байтах, извлечённый из него текст побайтово
+совпадает с committed (`sha256` текста идентичен), растры всех 49 страниц идентичны committed.
+Полный протокол проверки — [`FINAL_AUDIT.md`](FINAL_AUDIT.md), раздел 5.
 
 ---
 
@@ -509,6 +567,7 @@ git log --format="%an <%ae>" | sort -u && git remote -v
 | **06** | **Итоговый PDF** в `final/`: submission-версия, HTML/CSS, скрипты сборки и QA, отчёт проверки | **Завершён** |
 | **07** | **Benchmark sequential vs parallel** (бонус) в `experiments/sequential-vs-parallel/`: контролируемое сравнение времени и качества | **Завершён** |
 | **08** | **Prompt-injection experiment** (бонус) в `experiments/prompt-injection/`: безопасное сравнение weak vs strong модели на недоверенном документе | **Завершён** |
+| **09** | **Финальный локальный аудит** перед публикацией и сдачей: fresh-snapshot test, PDF test, Git history test, secrets scan, link test — [`FINAL_AUDIT.md`](FINAL_AUDIT.md), [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) | **Завершён — статус `GO WITH NOTES`** |
 
 > **Отметка о состоянии артефактов.** Оба обязательных артефакта готовы: повторяемый workflow
 > (этап 05) и **итоговый PDF — 49 страниц A4, 6 QA-итераций, постраничная визуальная проверка**
@@ -519,7 +578,11 @@ git log --format="%an <%ae>" | sort -u && git remote -v
 > **Prompt-injection experiment выполнен 2026-08-26** как безопасный, синтетический бонусный
 > эксперимент на одном injection-паттерне и одном прогоне на модель, не как полноценный security
 > audit (`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`).
-> Репозиторий не публиковался: remote отсутствует.
+> **Финальный локальный аудит выполнен 2026-08-26** (этап 09): fresh-snapshot test (сборка PDF и
+> README-команды в каталоге, экспортированном `git archive` из `HEAD`, а не в рабочем дереве),
+> PDF test, Git history test, secrets scan и link test — все пройдены; итоговый статус
+> **`GO WITH NOTES`** (`FINAL_AUDIT.md`, раздел 13). Репозиторий не публиковался: remote
+> отсутствует.
 >
 > **Спецификация создана и пригодна для передачи командам**, но **не является разрешением на
 > запуск**: разделы, зависящие от `V-01`…`V-17`, содержат явные ссылки на незакрытые проверки

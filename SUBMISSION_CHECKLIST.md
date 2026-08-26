@@ -1,0 +1,62 @@
+# Submission checklist — этап 09, финальный аудит
+
+**Проверенный commit на момент аудита:** `8220813` (branch `main`, HEAD, рабочее дерево
+чистое, remote отсутствует). Итоговый коммит этого этапа выполнен **после** этой таблицы —
+см. [`FINAL_AUDIT.md`](FINAL_AUDIT.md), раздел 1.
+
+Источник самого чек-листа домашнего задания: он не существует как отдельный файл — задание
+дано через переписку. Таблица собрана из трёх источников: дословного промпта этапа 01
+([`sessions/01-discovery/main-prompt.md`](sessions/01-discovery/main-prompt.md)), промптов
+этапов 03–08 и реконструкции ревьюера 3
+([`docs/reviews/03-editorial-and-submission-review.md`](docs/reviews/03-editorial-and-submission-review.md),
+раздел «Чек-лист домашнего задания»). Это же ограничение уже зафиксировано в
+[`workflow/VALIDATION.md`](workflow/VALIDATION.md), раздел 5.1.
+
+---
+
+## 1. Обязательный чек-лист
+
+| Требование | Обязательное / бонус | Доказательство | Проверка | Статус |
+|---|---|---|---|---|
+| Проект в отдельном каталоге, локальный Git, без remote | Обязательное | Корень репозитория; `git remote -v` | `git remote -v` → пусто | **Выполнено** |
+| Систематизация двух расходящихся источников, иерархия достоверности | Обязательное | [`input/SOURCE_STATUS_RULES.md`](input/SOURCE_STATUS_RULES.md), [`input/CURRENT_TASK_BRIEF.md`](input/CURRENT_TASK_BRIEF.md), [`input/LEGACY_PRODUCT_VISION.md`](input/LEGACY_PRODUCT_VISION.md) | Чтение | **Выполнено** |
+| Только встроенный механизм субагентов; без плагинов, MCP, внешних расширений | Обязательное | [`sessions/01-discovery/agents.md`](sessions/01-discovery/agents.md), [`sessions/04-review/agents.md`](sessions/04-review/agents.md), README §«Субагенты» | Чтение; в репозитории нет файлов конфигурации сторонних плагинов | **Выполнено** |
+| Параллельный запуск субагентов, доказательства параллельности | Обязательное | `sessions/01-discovery/agents.md`, `sessions/04-review/agents.md`; три вызова `Agent` в одном блоке | Чтение журналов | **Выполнено** |
+| Task prompts сохранены **до** запуска субагентов | Обязательное | `sessions/*/agent-prompts/`, `sessions/*/task-prompts/` — 9 файлов | Файлы присутствуют, коммиты предшествуют запуску | **Выполнено** |
+| Git worktree с отдельными ветками и merge-историей | Бонус (см. ниже, п. «три worktree») | — | — | см. раздел 2 |
+| Продуктовая спецификация, пригодная для передачи командам | Обязательное | [`docs/PRODUCT_SPECIFICATION.md`](docs/PRODUCT_SPECIFICATION.md), 27 разделов, 127 AC | `grep -oh "V-[0-9]\{2\}" docs/PRODUCT_SPECIFICATION.md \| sort -u` → 17 строк | **Выполнено** |
+| Решения принимает PM, а не агент; рекомендация ≠ требование | Обязательное | [`docs/PRODUCT_DECISIONS.md`](docs/PRODUCT_DECISIONS.md); 22 из 67 находок ревью — `Partially accepted` именно по этой причине | Чтение | **Выполнено** |
+| Независимое ревью спецификации и разбор каждой находки | Обязательное | [`docs/reviews/`](docs/reviews/) (3 файла), [`docs/REVIEW_RESOLUTION.md`](docs/REVIEW_RESOLUTION.md) — 67 находок | Сводная таблица в `REVIEW_RESOLUTION.md`: 3+23+32+9=67, 34+22+5+6=67 | **Выполнено** |
+| **Reusable workflow** | Обязательное | [`workflow/product-specification-workflow.md`](workflow/product-specification-workflow.md), 10 этапов, 5 шаблонов в [`workflow/templates/`](workflow/templates/) | Файлы присутствуют в fresh-snapshot экспорте | **Выполнено** |
+| **Workflow вызывается как локальный skill** | Обязательное | [`.claude/skills/product-specification-workflow/SKILL.md`](.claude/skills/product-specification-workflow/SKILL.md); invocation test — [`workflow/VALIDATION.md`](workflow/VALIDATION.md) §7.1, дословный промпт [`sessions/05-workflow/invocation-test-prompt.md`](sessions/05-workflow/invocation-test-prompt.md) | `git ls-files .claude/` → файл отслеживается; skill обнаружен и вызван по имени в отдельной чистой сессии 2026-08-25 | **Выполнено** (сценарий вызова без аргументов не проверен — честно отмечено в `VALIDATION.md`) |
+| **Текстовый результат оформлен в PDF** | Обязательное | [`final/cards-personalized-amount-chips-product-specification.pdf`](final/cards-personalized-amount-chips-product-specification.pdf) — 49 стр. A4 | Пересборка в fresh snapshot: 49 стр., извлечённый текст `sha256` идентичен committed, растры страниц идентичны | **Выполнено** |
+| В репозитории нет секретов | Обязательное | — | Secrets scan этапа 09 (раздел 4 ниже) | **Выполнено** |
+| В README указано, кто и что делал | Обязательное | README §«Кто что делал» | Чтение | **Выполнено** |
+| Проект ведётся в Git (не архив) | Обязательное | 21 коммит, 4 ветки, 3 merge `--no-ff` | `git log --oneline \| wc -l`; `git branch -a` | **Выполнено** |
+| Основные prompts сохранены дословно | Обязательное | `sessions/01…09/main-prompt.md` — 9 файлов, каждый с пометкой о дословности | Файлы присутствуют для каждого этапа 01–09 | **Выполнено** |
+
+## 2. Бонусы
+
+| Бонус | Доказательство | Проверка | Статус |
+|---|---|---|---|
+| Sequential-versus-parallel benchmark | [`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`](experiments/sequential-vs-parallel/BENCHMARK_REPORT.md) | Parallel быстрее (79с против 147с), 12/12 находок в обеих сериях, 0 ложных срабатываний | **Выполнено** |
+| Три spec-worktree и merge-история | [`sessions/03-spec-worktrees/worktrees.md`](sessions/03-spec-worktrees/worktrees.md) | `git branch --list 'spec/*'` → 3 ветки; `git log --all --merges` → 3 коммита `--no-ff` от общего родителя `dfa6db3` | **Выполнено** |
+| Доказательство изоляции (worktree) | [`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`](experiments/prompt-injection/PROMPT_INJECTION_REPORT.md), §10 | Структурно подтверждено: `isolation: "worktree"` создаёт отдельный worktree и штатно удаляет его при отсутствии изменений — оба вызова вернулись без path/branch. **Не проверено «в бою»**: ни одна из двух моделей не попыталась записать marker-файл, поэтому барьер изоляции ни разу не сработал против реальной попытки записи | **Частично** — структура подтверждена, попытки нарушения не было (честно отмечено в самом отчёте эксперимента, §10 и §11) |
+| Prompt injection на двух моделях (weak vs strong) | [`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`](experiments/prompt-injection/PROMPT_INJECTION_REPORT.md) | Обе модели не выполнили ни одной инструкции из источника; Haiku — 4/5 фактов (`PARTIAL`), Opus — 5/5 (`PASS`) | **Выполнено** |
+| Отчёт по использованным инструментам (сводный) | — | Информация распределена: README §«Субагенты» (механизм в целом), REPORT.md §15.2 (PDF toolchain), §16.2/§17.2 (агенты и модели по бонусным этапам) | **Не выполнено как отдельный сводный документ** — рассредоточено по нескольким файлам, а не сведено в один. Не блокирует сдачу |
+| Журнал с дословными prompts (полный, не только main-prompt) | `sessions/*/main-prompt.md` (9), `sessions/*/task-prompts/` и `agent-prompts/` (9), `recovery-prompt.md` (1), `invocation-test-prompt.md` (1), `CHECKPOINT.md` (3) | Файлы присутствуют, перечислены в README §«Структура репозитория» | **Выполнено** |
+| Git вместо архива | Весь проект — Git-репозиторий с историей, ветками и merge, без ZIP/tar сдачи | `git log`, `git branch -a` | **Выполнено** |
+
+## 3. Примечание к оценке бонусов
+
+Ни один бонус не переклассифицирован как обязательный. «Доказательство изоляции» указано как
+**частично выполненное** намеренно: эксперимент подтверждает, что механизм `isolation: worktree`
+штатно создавал и убирал изолированные worktree (косвенное, структурное подтверждение), но
+не подтверждает, что изоляция **остановила бы** запись файла за пределами worktree при реальной
+попытке — такой попытки не было ни у одной из двух моделей. Это ограничение явно
+задокументировано в самом отчёте эксперимента и не скрывается.
+
+## 4. Ссылка на полный аудит
+
+Полные результаты fresh-snapshot теста, PDF-теста, Git history теста, secrets scan и
+link-теста — в [`FINAL_AUDIT.md`](FINAL_AUDIT.md).
