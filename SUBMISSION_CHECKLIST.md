@@ -8,6 +8,11 @@
 раздел 2 ниже отражает результаты двух бонусов, доведённых до конца на этапе 10 — отдельного
 отчёта по инструментам ([`TOOLS_REPORT.md`](TOOLS_REPORT.md)) и isolation boundary test
 ([`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md)).
+
+**Обновлено на этапе 11** (`docs: condense submission PDF without losing product context`):
+строка PDF в разделе 1 ниже отражает сокращённую версию — 25 стр. вместо 49 (без потери
+продуктовых решений, деталь — [`final/PDF_COMPRESSION_REPORT.md`](final/PDF_COMPRESSION_REPORT.md)
+и [`FINAL_AUDIT.md`](FINAL_AUDIT.md), раздел 16). Статус остаётся `GO WITH NOTES`.
 Остальные разделы этого файла (1, 3, 4) отражают состояние этапа 09 и не переписывались.
 
 Источник самого чек-листа домашнего задания: он не существует как отдельный файл — задание
@@ -35,7 +40,7 @@
 | Независимое ревью спецификации и разбор каждой находки | Обязательное | [`docs/reviews/`](docs/reviews/) (3 файла), [`docs/REVIEW_RESOLUTION.md`](docs/REVIEW_RESOLUTION.md) — 67 находок | Сводная таблица в `REVIEW_RESOLUTION.md`: 3+23+32+9=67, 34+22+5+6=67 | **Выполнено** |
 | **Reusable workflow** | Обязательное | [`workflow/product-specification-workflow.md`](workflow/product-specification-workflow.md), 10 этапов, 5 шаблонов в [`workflow/templates/`](workflow/templates/) | Файлы присутствуют в fresh-snapshot экспорте | **Выполнено** |
 | **Workflow вызывается как локальный skill** | Обязательное | [`.claude/skills/product-specification-workflow/SKILL.md`](.claude/skills/product-specification-workflow/SKILL.md); invocation test — [`workflow/VALIDATION.md`](workflow/VALIDATION.md) §7.1, дословный промпт [`sessions/05-workflow/invocation-test-prompt.md`](sessions/05-workflow/invocation-test-prompt.md) | `git ls-files .claude/` → файл отслеживается; skill обнаружен и вызван по имени в отдельной чистой сессии 2026-08-25 | **Выполнено** (сценарий вызова без аргументов не проверен — честно отмечено в `VALIDATION.md`) |
-| **Текстовый результат оформлен в PDF** | Обязательное | [`final/cards-personalized-amount-chips-product-specification.pdf`](final/cards-personalized-amount-chips-product-specification.pdf) — 49 стр. A4 | Пересборка в fresh snapshot: 49 стр., извлечённый текст `sha256` идентичен committed, растры страниц идентичны | **Выполнено** |
+| **Текстовый результат оформлен в PDF** | Обязательное | [`final/cards-personalized-amount-chips-product-specification.pdf`](final/cards-personalized-amount-chips-product-specification.pdf) — **25 стр.** A4 (этап 11; было 49 стр. на этапе 06 — см. `final/PDF_COMPRESSION_REPORT.md`) | Пересборка в fresh snapshot: 25 стр., извлечённый текст `sha256` идентичен committed, растры страниц идентичны (`FINAL_AUDIT.md`, раздел 16) | **Выполнено** |
 | В репозитории нет секретов | Обязательное | — | Secrets scan этапа 09 (раздел 4 ниже) | **Выполнено** |
 | В README указано, кто и что делал | Обязательное | README §«Кто что делал» | Чтение | **Выполнено** |
 | Проект ведётся в Git (не архив) | Обязательное | 21 коммит, 4 ветки, 3 merge `--no-ff` | `git log --oneline \| wc -l`; `git branch -a` | **Выполнено** |

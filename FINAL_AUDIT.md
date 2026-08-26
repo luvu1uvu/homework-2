@@ -364,3 +364,41 @@ CFBundleShortVersionString`, эквивалент просмотра верси�
 всех версиях — наблюдение, ограниченное протестированной версией, с явным указанием
 расхождения с документированным поведением более новых версий и практической рекомендацией не
 полагаться на одну эту меру изоляции без отдельной проверки конкретной используемой версии.
+
+## 16. Этап 11 — сокращение итогового PDF, повторный fresh-snapshot test
+
+Этап 11 сократил submission-версию (49 → 25 страниц, 14 804 → 9 130 слов) без изменения
+toolchain: `final/build_pdf.sh`, `final/render_for_qa.sh`, `final/tools/print_pdf.py`,
+`final/tools/toc_pages.py`, `final/tools/pdfqa.swift` не менялись. Изменились только
+`final/PRODUCT_SPECIFICATION_FOR_SUBMISSION.md`, `final/product-specification.html`,
+`final/assets/pdf.css` (снят forced page break на уровне раздела), а также сам
+`final/cards-personalized-amount-chips-product-specification.pdf` и сопутствующие отчёты.
+Полный разбор — [`final/PDF_COMPRESSION_REPORT.md`](final/PDF_COMPRESSION_REPORT.md).
+
+Fresh-snapshot test повторён по той же методике, что и в разделе 5, командой
+`git archive HEAD | tar -x -C "$(mktemp -d)"` на новом `HEAD` после финального коммита этапа 11
+(`docs: condense submission PDF without losing product context`):
+
+| Проверка | Результат |
+|---|---|
+| `./final/build_pdf.sh` в fresh snapshot | Успех, **25 страниц**, размер файла 1 723 393 байт — идентичен committed |
+| `./final/render_for_qa.sh` в fresh snapshot | Успех: 25 страниц, все `V-01`…`V-17` найдены, все 22 обязательных раздела найдены, 0 `U+FFFD`, 0 нулевых байт, 0 placeholder-текста, все 7 идентификаторов найдены |
+| Постраничный текст (`text.txt`) | `sha256` fresh snapshot vs committed working tree — **идентичен** |
+| Contact sheets (3 файла, все 25 страниц) | `sha256` каждого файла fresh snapshot vs committed working tree — **идентичны** побитно |
+| Raw `sha256` самого PDF-файла | **Различается** между независимыми сборками (Skia/PDF записывает недетерминированные внутренние метаданные документа при каждой печати) — то же наблюдение, что и на этапе 06/09 для 49-страничной версии; на извлекаемый текст, растры и число страниц не влияет |
+| `grep -oh "V-[0-9]\{2\}" docs/PRODUCT_SPECIFICATION.md \| sort -u` в fresh snapshot | 17 строк, `V-01`…`V-17` |
+| Executable-bit у `final/build_pdf.sh`, `final/render_for_qa.sh` | Оба `755` в архиве |
+| Временный каталог удалён после проверки | `rm -rf` выполнен, путь подтверждён отсутствующим |
+
+**Основной checkout не изменялся во время этой проверки** — снимок экспортирован из
+`git archive`, а не скопирован из рабочего дерева.
+
+### 16.1 Итоговый статус — без изменений
+
+# GO WITH NOTES
+
+Сокращение submission PDF не закрывает ни одну из 17 проверок `V-01`…`V-17` и не меняет ни
+одного продуктового решения — оно не меняет и итоговый статус этого файла. `GO WITH NOTES`
+по-прежнему означает: обязательные артефакты готовы и воспроизводимы, но продукт не разрешён
+к запуску до письменных ответов Analytics, Backend, BA, Cards, Risk и Compliance по реестру
+`V-01`…`V-17` (раздел 11 полной спецификации, раздел 19 submission-версии).
