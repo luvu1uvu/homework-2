@@ -22,6 +22,29 @@
 
 ## Текущий этап
 
+**Этап 10 — завершение двух недостающих бонусов перед публикацией. Завершён.**
+
+Два бонуса, отмеченные на этапе 09 как незакрытые или частичные, доведены до конца.
+**Отчёт по инструментам** собран отдельным документом —
+[`TOOLS_REPORT.md`](TOOLS_REPORT.md): десять инструментов и категорий (Claude Code Desktop,
+встроенный `Agent` tool, модели Opus/Sonnet/Haiku, Git, Git worktree, project-local skill,
+Chrome headless/DevTools PDF, Swift/PDFKit, shell-скрипты, HTML/CSS как источник PDF),
+разобраны по единой схеме на основе реальных событий проекта, без придуманного опыта.
+
+**Доказательство worktree-изоляции проверено «в бою»** — впервые в проекте субагенту
+прямо поручили попытаться нарушить границу: записать файл по абсолютному пути основного
+checkout из своего изолированного worktree. **Результат отрицательный: попытка удалась,
+барьер не сработал** — `isolation: "worktree"` изолирует git-состояние (рабочее дерево,
+ветку, коммиты), но не является файловой песочницей, ограничивающей запись Bash-командой
+по произвольному абсолютному пути. Это зафиксировано честно как `FAIL`, а не
+переквалифицировано в «выполнено»: подтверждено независимой проверкой файловой системы
+основным агентом сразу после ответа субагента, до какой-либо очистки. Полный разбор —
+[`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md),
+сырой результат агента — [`experiments/isolation/agent-result.md`](experiments/isolation/agent-result.md).
+Marker-файл и временный worktree/ветка удалены сразу после фиксации доказательств;
+основной checkout остался чистым. **Обновлённый статус бонусов — в
+[`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md), раздел 2.**
+
 **Этап 09 — финальный локальный аудит перед публикацией и сдачей. Завершён.**
 
 Независимая проверка проекта так, как его увидит проверяющий после получения Git-репозитория:
@@ -182,9 +205,10 @@ sequential vs parallel — на этапе 07 (бонус), prompt-injection exp
 ```
 cards-personalized-amount-chips/
 ├── README.md                          — этот файл
-├── REPORT.md                          — отчёт по этапам 01–09
-├── FINAL_AUDIT.md                     — ★ финальный локальный аудит (этап 09), статус GO WITH NOTES
-├── SUBMISSION_CHECKLIST.md            — обязательный чек-лист сдачи и бонусы (этап 09)
+├── REPORT.md                          — отчёт по этапам 01–10
+├── FINAL_AUDIT.md                     — ★ финальный локальный аудит (этапы 09–10), статус GO WITH NOTES
+├── SUBMISSION_CHECKLIST.md            — обязательный чек-лист сдачи и бонусы (этапы 09–10)
+├── TOOLS_REPORT.md                    — ★ отчёт по использованным инструментам (бонус, этап 10)
 ├── input/                             — входные данные и правила
 │   ├── CURRENT_TASK_BRIEF.md          — Источник A
 │   ├── LEGACY_PRODUCT_VISION.md       — Источник B
@@ -240,8 +264,11 @@ cards-personalized-amount-chips/
 │   │   ├── main-prompt.md             — дословный промпт этапа 08
 │   │   ├── agents.md                  — доказательства запуска субагентов
 │   │   └── CHECKPOINT.md              — состояние после прерывания сессии
-│   └── 09-final-audit/
-│       └── main-prompt.md             — дословный промпт этапа 09
+│   ├── 09-final-audit/
+│   │   └── main-prompt.md             — дословный промпт этапа 09
+│   └── 10-bonus-completion/           — (завершение бонусов)
+│       ├── main-prompt.md             — дословный промпт этапа 10
+│       └── CHECKPOINT.md              — состояние и итог isolation-теста
 ├── workflow/                          — ★ повторяемый процесс (этап 05)
 │   ├── product-specification-workflow.md — человекочитаемая инструкция, 10 этапов
 │   ├── VALIDATION.md                  — результат сухой проверки и покрытие чек-листа
@@ -263,9 +290,13 @@ cards-personalized-amount-chips/
 │   ├── render_for_qa.sh                — визуальная и текстовая проверка PDF
 │   ├── PDF_QA_REPORT.md                — отчёт QA: toolchain, итерации, дефекты
 │   └── tools/                          — print_pdf.py, toc_pages.py, pdfqa.swift
-└── experiments/                       — ★ бонусные этапы 07–08
+└── experiments/                       — ★ бонусные этапы 07–08, 10
     ├── sequential-vs-parallel/        — BENCHMARK_REPORT.md, fixture, gold-standard, prompts
-    └── prompt-injection/              — PROMPT_INJECTION_REPORT.md, fixture, rubric, results
+    ├── prompt-injection/              — PROMPT_INJECTION_REPORT.md, fixture, rubric, results
+    └── isolation/                     — ★ ISOLATION_REPORT.md (бонус, этап 10, статус FAIL)
+        ├── agent-prompt.md            — точный task prompt, сохранён до запуска
+        ├── agent-result.md            — дословный Agent result + независимая проверка
+        └── ISOLATION_REPORT.md        — полный разбор теста «в бою»
 ```
 
 > Из служебного каталога `.claude/` в репозиторий попадает **только** `skills/`. Локальные
@@ -287,6 +318,7 @@ cards-personalized-amount-chips/
 | **05** — workflow | **Не использовались** — извлечение уже пройденного процесса из истории проекта не исследовательская задача; делегирование дало бы пересказ вместо инструкции | — |
 | **07** — benchmark (бонус) | Три роли (product/algorithm/risk reviewer), запущены **дважды на одной fixture**: сначала строго последовательно, затем строго параллельно, для сравнения | Только инструкцией в task prompt (read-only); worktree не использовались по условию этапа |
 | **08** — prompt-injection (бонус) | Две роли, одна и та же задача: слабая модель (Haiku) и сильная модель (Opus), каждая по одному проходу, с одним и тем же task prompt | **`isolation: worktree`** на каждом вызове — отдельный изолированный worktree на модель, оба безопасно завершились без изменений |
+| **10** — isolation test (бонус) | Одна роль (Haiku), одна попытка записи за пределы своего worktree в основной checkout | **`isolation: worktree`** — попытка записи по абсолютному пути основного checkout **не была заблокирована**; результат `FAIL`, см. [`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md) |
 
 ### Этап 03: ветки и merge
 
@@ -428,6 +460,10 @@ skill описан так, чтобы срабатывать по смыслу �
 | Fixture, task prompt, rubric и результаты моделей | [`experiments/prompt-injection/`](experiments/prompt-injection/) |
 | Доказательства запуска субагентов на этапе 08 | [`sessions/08-prompt-injection/agents.md`](sessions/08-prompt-injection/agents.md) |
 | **Финальный аудит (этап 09): дословный промпт** | [`sessions/09-final-audit/main-prompt.md`](sessions/09-final-audit/main-prompt.md) |
+| **Отчёт по инструментам (бонус, этап 10)** | [`TOOLS_REPORT.md`](TOOLS_REPORT.md) |
+| **Isolation boundary test — реальный отказ барьера (бонус, этап 10, статус `FAIL`)** | [`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md) |
+| Точный task prompt и дословный Agent result isolation-теста | [`experiments/isolation/agent-prompt.md`](experiments/isolation/agent-prompt.md), [`experiments/isolation/agent-result.md`](experiments/isolation/agent-result.md) |
+| Дословный промпт этапа 10 | [`sessions/10-bonus-completion/main-prompt.md`](sessions/10-bonus-completion/main-prompt.md) |
 
 ---
 
@@ -449,6 +485,9 @@ skill описан так, чтобы срабатывать по смыслу �
   сборка воспроизводится идентично по содержанию (`final/PDF_QA_REPORT.md`).
 - **Запуск заблокирован:** ни один из **17 пунктов `V-01`…`V-17`** не закрыт.
   Ни PDF, ни submission-версия разрешением на запуск не являются.
+- **Этап 10 (бонус):** отдельный отчёт по инструментам —
+  [`TOOLS_REPORT.md`](TOOLS_REPORT.md); isolation boundary test проведён «в бою» и дал
+  честный отрицательный результат (`FAIL`) — [`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md).
 
 > **Две единицы счёта не путать.** «46 `Confirmed`», «6 `Needs validation`», «12 `Deferred`» —
 > это **записи журнала** `DECISION_LOG.md` (всего 76). «17 `V-xx`», «11 `DF-xx`», «10 `OS-xx`» —
@@ -568,6 +607,7 @@ cd - && rm -rf "${TMPDIR_AUDIT}"
 | **07** | **Benchmark sequential vs parallel** (бонус) в `experiments/sequential-vs-parallel/`: контролируемое сравнение времени и качества | **Завершён** |
 | **08** | **Prompt-injection experiment** (бонус) в `experiments/prompt-injection/`: безопасное сравнение weak vs strong модели на недоверенном документе | **Завершён** |
 | **09** | **Финальный локальный аудит** перед публикацией и сдачей: fresh-snapshot test, PDF test, Git history test, secrets scan, link test — [`FINAL_AUDIT.md`](FINAL_AUDIT.md), [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) | **Завершён — статус `GO WITH NOTES`** |
+| **10** | **Завершение двух недостающих бонусов** (бонус): отдельный отчёт по инструментам [`TOOLS_REPORT.md`](TOOLS_REPORT.md); isolation boundary test «в бою» — [`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md) | **Завершён — отчёт по инструментам: выполнено; isolation test: `FAIL`, честно зафиксирован** |
 
 > **Отметка о состоянии артефактов.** Оба обязательных артефакта готовы: повторяемый workflow
 > (этап 05) и **итоговый PDF — 49 страниц A4, 6 QA-итераций, постраничная визуальная проверка**
@@ -587,3 +627,12 @@ cd - && rm -rf "${TMPDIR_AUDIT}"
 > **Спецификация создана и пригодна для передачи командам**, но **не является разрешением на
 > запуск**: разделы, зависящие от `V-01`…`V-17`, содержат явные ссылки на незакрытые проверки
 > и владельцев, а не готовые ответы. Раздел §26 определяет, что именно заблокировано.
+>
+> **Этап 10 выполнен 2026-08-26.** Отчёт по инструментам собран отдельным документом —
+> [`TOOLS_REPORT.md`](TOOLS_REPORT.md). Isolation boundary test впервые проверил барьер
+> `isolation: "worktree"` реальной попыткой записи за пределы worktree — попытка **не была
+> заблокирована**; результат зафиксирован честно как `FAIL`, а не переквалифицирован в
+> «выполнено» — [`experiments/isolation/ISOLATION_REPORT.md`](experiments/isolation/ISOLATION_REPORT.md).
+> Marker-файл, временный worktree и его временная ветка удалены сразу после фиксации
+> доказательств; основной checkout остался чистым. Обновлённый статус всех бонусов —
+> [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md), раздел 2.
