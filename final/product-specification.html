@@ -615,7 +615,8 @@ valid ← []
     ЕСЛИ value ≤ 0 ИЛИ value &lt; limits.min ИЛИ value &gt; limits.max: ПРОПУСТИТЬ
     ЕСЛИ operation_type = WITHDRAW И value &gt; available_balance:  ПРОПУСТИТЬ
     ДОБАВИТЬ value В valid
-# Замена лимитом, сдвиг набора, пересчёт шага, достраивание вверх — ЗАПРЕЩЕНЫ (RULE-SET-02…04)
+# Замена лимитом, сдвиг набора, пересчёт шага, достраивание вверх — ЗАПРЕЩЕНЫ
+# (RULE-SET-02…04)
 
 valid ← удалить_дубли(valid)                                    # шаг 8
 valid ← сортировать_по_возрастанию(valid)                       # шаг 9
@@ -1254,22 +1255,24 @@ valid ← сортировать_по_возрастанию(valid)             
     </tbody>
   </table>
 
-  <h3 id="sec-22-1">Иерархия источников</h3>
+  <div class="tail-group">
+    <h3 id="sec-22-1">Иерархия источников</h3>
 
-  <p><strong>При расхождении приоритет у верхнего:</strong></p>
+    <p><strong>При расхождении приоритет у верхнего:</strong></p>
 
-  <ol>
-    <li><code>docs/PRODUCT_DECISIONS.md</code> — решения текущего PM</li>
-    <li>Актуальные подтверждения текущего PM</li>
-    <li><code>docs/PRODUCT_SPECIFICATION.md</code> — полная спецификация</li>
-    <li><strong>Этот документ</strong> — сокращённая submission-версия, производная от полной спецификации</li>
-    <li>Исходный бриф и legacy product vision в <code>input/</code></li>
-  </ol>
+    <ol>
+      <li><code>docs/PRODUCT_DECISIONS.md</code> — решения текущего PM</li>
+      <li>Актуальные подтверждения текущего PM</li>
+      <li><code>docs/PRODUCT_SPECIFICATION.md</code> — полная спецификация</li>
+      <li><strong>Этот документ</strong> — сокращённая submission-версия, производная от полной спецификации</li>
+      <li>Исходный бриф и legacy product vision в <code>input/</code></li>
+    </ol>
 
-  <p class="colophon">Конец submission-версии. Полный документ —
-  <code>docs/PRODUCT_SPECIFICATION.md</code>. Этот PDF собирается воспроизводимо
-  из <code>final/product-specification.html</code> командой <code>./final/build_pdf.sh</code>
-  и <strong>не является разрешением на запуск</strong>.</p>
+    <p class="colophon">Конец submission-версии. Полный документ —
+    <code>docs/PRODUCT_SPECIFICATION.md</code>. Этот PDF собирается воспроизводимо
+    из <code>final/product-specification.html</code> командой <code>./final/build_pdf.sh</code>
+    и <strong>не является разрешением на запуск</strong>.</p>
+  </div>
 </section>
 
 </body>

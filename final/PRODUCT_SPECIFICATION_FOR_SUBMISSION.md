@@ -451,7 +451,8 @@ valid ← []
     ЕСЛИ value ≤ 0 ИЛИ value < limits.min ИЛИ value > limits.max: ПРОПУСТИТЬ
     ЕСЛИ operation_type = WITHDRAW И value > available_balance:  ПРОПУСТИТЬ
     ДОБАВИТЬ value В valid
-# Замена лимитом, сдвиг набора, пересчёт шага, достраивание вверх — ЗАПРЕЩЕНЫ (RULE-SET-02…04)
+# Замена лимитом, сдвиг набора, пересчёт шага, достраивание вверх — ЗАПРЕЩЕНЫ
+# (RULE-SET-02…04)
 
 valid ← удалить_дубли(valid)                                    # шаг 8
 valid ← сортировать_по_возрастанию(valid)                       # шаг 9
