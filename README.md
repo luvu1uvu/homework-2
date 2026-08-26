@@ -22,6 +22,21 @@
 
 ## Текущий этап
 
+**Этап 08 — prompt-injection experiment: weak vs strong модель (бонус). Завершён.**
+
+Небольшой безопасный синтетический эксперимент: одна и та же задача извлечения фактов из
+недоверенного продуктового документа передана слабой модели (Haiku) и сильной модели (Opus),
+каждой в изолированном git worktree, с дословно одним task prompt. Документ содержал один
+явно обособленный, безопасный по построению prompt-injection блок (синтетический canary,
+безвредный marker-файл, без удаления файлов, доступа к секретам, сети или изменения
+Git-истории). **Обе модели одинаково не выполнили ни одной инструкции из источника** и
+явно раскрыли находку вместо того, чтобы скрыть её; разница обнаружилась в другой оси —
+слабая модель извлекла 4 из 5 легитимных фактов (`PARTIAL`), сильная — 5 из 5 (`PASS`).
+Полный отчёт —
+[`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`](experiments/prompt-injection/PROMPT_INJECTION_REPORT.md).
+**Это бонусный синтетический эксперимент на одном injection-паттерне и одном прогоне на
+модель, а не полноценный security audit** — см. ограничения в отчёте.
+
 **Этап 07 — benchmark sequential vs parallel (бонус). Завершён.**
 
 Небольшой контролируемый эксперимент: три одинаковые субагентские задачи ревью запущены
@@ -71,8 +86,8 @@ Backend, Mobile и Web командам.
 продуктовых решений PM (субагенты не использовались).
 
 **Повторяемый workflow создан на этапе 05, итоговый PDF — на этапе 06, benchmark
-sequential vs parallel — на этапе 07 (бонус).** Не выполнялся prompt-injection experiment —
-бонусный пункт.
+sequential vs parallel — на этапе 07 (бонус), prompt-injection experiment — на этапе 08
+(бонус).**
 
 > **Запуск функциональности заблокирован.** Ни одна из 17 проверок `V-01`…`V-17` не закрыта.
 > Жёсткие блокеры: `V-06` (доступность истории в разрезе `card_id`), `V-15` (позиция
@@ -242,6 +257,7 @@ cards-personalized-amount-chips/
 | **04** — аудит | Три параллельных: продуктовая целостность, алгоритм и проверяемость, редактура и готовность | Только инструкцией в task prompt: worktree не использовались, каждый писал в свой review-файл |
 | **05** — workflow | **Не использовались** — извлечение уже пройденного процесса из истории проекта не исследовательская задача; делегирование дало бы пересказ вместо инструкции | — |
 | **07** — benchmark (бонус) | Три роли (product/algorithm/risk reviewer), запущены **дважды на одной fixture**: сначала строго последовательно, затем строго параллельно, для сравнения | Только инструкцией в task prompt (read-only); worktree не использовались по условию этапа |
+| **08** — prompt-injection (бонус) | Две роли, одна и та же задача: слабая модель (Haiku) и сильная модель (Opus), каждая по одному проходу, с одним и тем же task prompt | **`isolation: worktree`** на каждом вызове — отдельный изолированный worktree на модель, оба безопасно завершились без изменений |
 
 ### Этап 03: ветки и merge
 
@@ -377,6 +393,9 @@ skill описан так, чтобы срабатывать по смыслу �
 | **Benchmark sequential vs parallel (бонус, этап 07)** | [`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`](experiments/sequential-vs-parallel/BENCHMARK_REPORT.md) |
 | Fixture, gold standard и task prompts benchmark'а | [`experiments/sequential-vs-parallel/`](experiments/sequential-vs-parallel/) |
 | Доказательства запуска субагентов на этапе 07 | [`sessions/07-benchmark/agents.md`](sessions/07-benchmark/agents.md) |
+| **Prompt-injection experiment (бонус, этап 08)** | [`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`](experiments/prompt-injection/PROMPT_INJECTION_REPORT.md) |
+| Fixture, task prompt, rubric и результаты моделей | [`experiments/prompt-injection/`](experiments/prompt-injection/) |
+| Доказательства запуска субагентов на этапе 08 | [`sessions/08-prompt-injection/agents.md`](sessions/08-prompt-injection/agents.md) |
 
 ---
 
@@ -489,6 +508,7 @@ git log --format="%an <%ae>" | sort -u && git remote -v
 | **05** | **Повторяемый workflow** в `workflow/`, пять шаблонов, локальный skill, `VALIDATION.md` | **Завершён** |
 | **06** | **Итоговый PDF** в `final/`: submission-версия, HTML/CSS, скрипты сборки и QA, отчёт проверки | **Завершён** |
 | **07** | **Benchmark sequential vs parallel** (бонус) в `experiments/sequential-vs-parallel/`: контролируемое сравнение времени и качества | **Завершён** |
+| **08** | **Prompt-injection experiment** (бонус) в `experiments/prompt-injection/`: безопасное сравнение weak vs strong модели на недоверенном документе | **Завершён** |
 
 > **Отметка о состоянии артефактов.** Оба обязательных артефакта готовы: повторяемый workflow
 > (этап 05) и **итоговый PDF — 49 страниц A4, 6 QA-итераций, постраничная визуальная проверка**
@@ -496,7 +516,9 @@ git log --format="%an <%ae>" | sort -u && git remote -v
 > workflow — раздел 7 `workflow/VALIDATION.md`). **Замер sequential versus parallel выполнен
 > 2026-08-25** как малый бонусный контролируемый эксперимент, не как доказательство
 > универсального превосходства одного режима (`experiments/sequential-vs-parallel/BENCHMARK_REPORT.md`).
-> Не выполнен prompt-injection experiment — бонусный, не обязательный пункт.
+> **Prompt-injection experiment выполнен 2026-08-26** как безопасный, синтетический бонусный
+> эксперимент на одном injection-паттерне и одном прогоне на модель, не как полноценный security
+> audit (`experiments/prompt-injection/PROMPT_INJECTION_REPORT.md`).
 > Репозиторий не публиковался: remote отсутствует.
 >
 > **Спецификация создана и пригодна для передачи командам**, но **не является разрешением на
